@@ -1,5 +1,18 @@
 # 5G Core Management Dashboard
 
+## 🎬 Project Demonstration
+
+[▶ Watch the 5G Core Management System Demo](assets/5g-project-demo.webm)
+
+[⬇ Download Demo Video](https://raw.githubusercontent.com/syashwanth123/5g-core-management-sustem/main/assets/5g-project-demo.webm)
+
+This video demonstrates the implementation and operation of the
+5G Core Network Management System using Open5GS, UERANSIM
+and Spring Boot.
+
+---
+
+
 **Yashwanth S · Engineering lab submission · 17 December 2026**
 
 This project brings Open5GS monitoring, subscriber administration, simulated UE connectivity and AMF configuration into one Spring Boot dashboard. The lab runs one UERANSIM gNB and three UEs on an Ubuntu VM. An operator can compare the UE's local session state with the core's session counts and test each tunnel separately.

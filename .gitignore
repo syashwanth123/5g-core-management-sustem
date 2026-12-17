@@ -1,0 +1,17 @@
+target/
+*.log
+*.backup
+.env*
+*.key
+*.seed
+*.pem
+*.sock
+*.gz
+*.zip
+__pycache__/
+lab-logs-*/
+netconf-config/
+*backup-*/
+*.yaml
+*.yml
+mongodb/

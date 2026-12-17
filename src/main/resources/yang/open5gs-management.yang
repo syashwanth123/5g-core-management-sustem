@@ -1,0 +1,59 @@
+module open5gs-management {
+
+    namespace "urn:yashwanth:open5gs-management";
+
+    prefix ogs;
+
+    organization
+        "Yashwanth - 5G Core Management";
+
+    description
+        "YANG model for managing and monitoring Open5GS 5G Core.";
+
+    container core {
+
+        container amf {
+
+            leaf enabled {
+                type boolean;
+                description "Whether the AMF is enabled.";
+            }
+
+            leaf address {
+                type string;
+                description "AMF IP address.";
+            }
+
+            leaf port {
+                type uint16;
+                description "AMF SCTP port.";
+            }
+        }
+
+        container smf {
+
+            leaf enabled {
+                type boolean;
+                description "Whether the SMF is enabled.";
+            }
+
+            leaf address {
+                type string;
+                description "SMF IP address.";
+            }
+        }
+
+        container upf {
+
+            leaf enabled {
+                type boolean;
+                description "Whether the UPF is enabled.";
+            }
+
+            leaf address {
+                type string;
+                description "UPF IP address.";
+            }
+        }
+    }
+}

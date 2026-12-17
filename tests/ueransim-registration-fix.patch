@@ -1,0 +1,12 @@
+diff --git a/src/ue/nas/mm/messaging.cpp b/src/ue/nas/mm/messaging.cpp
+index 96ac9f4..3ac2807 100644
+--- a/src/ue/nas/mm/messaging.cpp
++++ b/src/ue/nas/mm/messaging.cpp
+@@ -73,6 +73,7 @@ static void RemoveCleartextIEs(nas::PlainMmMessage &msg, OctetString &&nasMsgCon
+         regReq.micoIndication = std::nullopt;
+         regReq.networkSlicingIndication = std::nullopt;
+         regReq.mmCapability = std::nullopt;
++        regReq.requestedNSSAI = std::nullopt;
+         regReq.requestedDrxParameters = std::nullopt;
+         regReq.uesUsageSetting = std::nullopt;
+         regReq.updateType = std::nullopt;

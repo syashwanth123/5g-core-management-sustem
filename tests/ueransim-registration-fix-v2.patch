@@ -1,0 +1,30 @@
+diff --git a/src/ue/nas/mm/messaging.cpp b/src/ue/nas/mm/messaging.cpp
+index 96ac9f4..3ac2807 100644
+--- a/src/ue/nas/mm/messaging.cpp
++++ b/src/ue/nas/mm/messaging.cpp
+@@ -73,6 +73,7 @@ static void RemoveCleartextIEs(nas::PlainMmMessage &msg, OctetString &&nasMsgCon
+         regReq.micoIndication = std::nullopt;
+         regReq.networkSlicingIndication = std::nullopt;
+         regReq.mmCapability = std::nullopt;
++        regReq.requestedNSSAI = std::nullopt;
+         regReq.requestedDrxParameters = std::nullopt;
+         regReq.uesUsageSetting = std::nullopt;
+         regReq.updateType = std::nullopt;
+diff --git a/src/ue/nas/mm/register.cpp b/src/ue/nas/mm/register.cpp
+index 09ca480..91fff46 100644
+--- a/src/ue/nas/mm/register.cpp
++++ b/src/ue/nas/mm/register.cpp
+@@ -195,6 +195,13 @@ EProcRc NasMm::sendMobilityRegistration(ERegUpdateCause updateCause)
+                                                  ? nas::ERegistrationType::PERIODIC_REGISTRATION_UPDATING
+                                                  : nas::ERegistrationType::MOBILITY_REGISTRATION_UPDATING};
+ 
++    // Preserve the current NAS key set identifier during registration updates.
++    if (m_usim->m_currentNsCtx)
++    {
++        request->nasKeySetIdentifier.tsc = m_usim->m_currentNsCtx->tsc;
++        request->nasKeySetIdentifier.ksi = m_usim->m_currentNsCtx->ngKsi;
++    }
++
+     // Assign update type
+     request->updateType = nas::IE5gsUpdateType{};
+     request->updateType->smsRequested = nas::ESmsRequested::NOT_SUPPORTED;

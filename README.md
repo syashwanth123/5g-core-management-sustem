@@ -13,11 +13,17 @@ and Spring Boot.
 ---
 
 
-**Yashwanth S · Engineering lab submission · 17 December 2026**
+**Yashwanth S and Dilipa H · NMS project · Semester 7 · 20 December 2026**
 
 This project brings Open5GS monitoring, subscriber administration, simulated UE connectivity and AMF configuration into one Spring Boot dashboard. The lab runs one UERANSIM gNB and three UEs on an Ubuntu VM. An operator can compare the UE's local session state with the core's session counts and test each tunnel separately.
 
 [Project report](5G-Project-Report.pdf) · [Lab guide](LAB.md) · [Verification record](RESULTS.md)
+
+## V2 session retention
+
+After the nine-minute idle timer expired, each of the three simulated devices completed periodic registration in one of two controlled runs. All 50 samples showed three SMF sessions and three UPF sessions. Each tunnel passed a subsequent connectivity check.
+
+[Release notes and registration sequence](RELEASE-V2.md) · [Combined simulator patch](tests/ueransim-registration-fix-v2.patch)
 
 ## Architecture
 

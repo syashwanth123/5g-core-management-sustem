@@ -14,16 +14,18 @@ Ubuntu 24.04.3 LTS on VMware, kernel 6.17.0-42-generic, Java 17, Maven 3.8.7, Py
 
 ## Simulator change
 
-On a separate UERANSIM checkout at the specified commit, run the following from its root.
+V2 includes V1. Apply only the combined patch, once. On a clean, separate UERANSIM checkout at the specified commit, run the following from its root.
 
 ```bash
-git apply --check ~/5g-mgmt/tests/ueransim-registration-fix.patch
-git apply ~/5g-mgmt/tests/ueransim-registration-fix.patch
+git apply --check ~/5g-mgmt/tests/ueransim-registration-fix-v2.patch
+git apply ~/5g-mgmt/tests/ueransim-registration-fix-v2.patch
 cmake -S . -B cmake-build-release -DCMAKE_BUILD_TYPE=Release
-cmake --build cmake-build-release --parallel 2
+cmake --build cmake-build-release --target nr-ue --parallel 2
 ```
 
 The experiment used the rebuilt nr-ue in ~/UERANSIM/build alongside the existing nr-gnb and nr-cli. Stop the radio processes and retain the original executable before changing versions. The patch clears requestedNSSAI from the outer request copy in messaging.cpp.
+
+V2 also copies the current security context type and key set identifier into registration updates when a context exists. With the launcher and radio processes stopped, copy the built executable from cmake-build-release/nr-ue to ~/UERANSIM/build/nr-ue after backing up the original. Compare both SHA-256 hashes and check the running executables after startup. To revert, stop the launcher and restore the saved binary.
 
 ## Run the prepared lab
 
@@ -47,3 +49,11 @@ The ping option sends three requests per tunnel to 8.8.8.8. Omit it during an id
 ## Configuration and recovery
 
 A NETCONF commit updates the datastore. Check the live listener separately with sudo ss -HlnSp. In the tested lab the administrator can stage 38412 or 38413, compare ports and confirm deployment locally. This interrupts all three UEs. The launcher requests deregistration and checks for three consecutive readings of zero registrations, SMF sessions and UPF sessions. After deployment verify 1/3/3/3, gateway replies and external connectivity. On failure inspect the launcher output, datastore, two YAML endpoints and listener before retrying. A restored live configuration can still differ from the staged value.
+
+## Repeat the idle experiment
+
+1. Record all three UE addresses, three active sessions at each core function and the baseline regression results. Disable scheduled tunnel probes. Keep the VM awake.
+2. From ~/UERANSIM run `./build/nr-cli --dump`. Use `./build/nr-cli <gnb-name> --exec "ue-list"` to identify current radio IDs. Substitute actual values for placeholders.
+3. In the isolated lab, request `./build/nr-cli <gnb-name> --exec "ue-release <id>"`. Check each UE with `./build/nr-cli <ue-name> --exec "status"` and `--exec "timers"`. Confirm which UE entered CM-IDLE with T3512 counting down. Radio IDs can change.
+4. Sample launcher status every 30 seconds for 25 samples. Retain per-UE and core logs privately. Avoid pings until the observation ends. If traffic wakes the UE early, record the trial as inconclusive and repeat.
+5. Verify expiry, periodic update and acceptance for each target. Check for SM context releases, unchanged addresses and three sessions in both core functions. Run the ping regression afterwards. Repeat with the other two UEs in the same window, spacing releases by five seconds.
